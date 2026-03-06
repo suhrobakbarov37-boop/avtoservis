@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveX Premium Auto Service</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* GLASS HEADER */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.logo span{
+color:#ff7b00;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff7b00;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:20px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero p{
+color:#ccc;
+margin-bottom:30px;
+animation:fadeUp 1.6s ease;
+}
+
+/* PREMIUM BUTTON */
+
+.btn{
+padding:14px 35px;
+border-radius:30px;
+background:linear-gradient(45deg,#ff7b00,#ffae00);
+color:black;
+font-weight:bold;
+text-decoration:none;
+transition:0.4s;
+box-shadow:0 0 15px rgba(255,123,0,0.6);
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px rgba(255,123,0,0.9);
+}
+
+/* SECTIONS */
+
+.section{
+padding:120px 10%;
+text-align:center;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section.dark{
+background:#141414;
+}
+
+.section h2{
+font-size:32px;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#1a1a1a;
+padding:35px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-15px);
+box-shadow:0 0 30px rgba(255,123,0,0.4);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#000;
+color:#777;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:28px;
+}
+
+nav{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Drive<span>X</span></div>
+<nav>
+<a href="#services">Услуги</a>
+<a href="#about">О нас</a>
+<a href="#contact">Контакты</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Премиальный автосервис в Ташкенте</h1>
+<p>Ремонт любой сложности. Гарантия качества.</p>
+<a href="#services" class="btn">Записаться</a>
+</section>
+
+<section id="services" class="section">
+<h2>Наши услуги</h2>
+<div class="grid">
+<div class="card">🔧 Компьютерная диагностика</div>
+<div class="card">🛠 Капитальный ремонт двигателя</div>
+<div class="card">⚙ Ремонт ходовой части</div>
+<div class="card">🚗 Детейлинг и полировка</div>
+</div>
+</section>
+
+<section id="about" class="section dark">
+<h2>О компании</h2>
+<p>
+DriveX — современный автосервис с профессиональной командой мастеров.
+Более 5 лет опыта и сотни довольных клиентов.
+</p>
+</section>
+
+<section id="contact" class="section">
+<h2>Контакты</h2>
+<p>📍 Ташкент</p>
+<p>📞 +998 90 000 00 00</p>
+</section>
+
+<footer>
+© 2026 DriveX Premium Auto Service
+</footer>
+
+<script>
+const sections = document.querySelectorAll(".section");
+
+window.addEventListener("scroll", () => {
+sections.forEach(section => {
+const top = section.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+section.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
